@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trámites MX: encuentra requisitos, costos, ubicación y enlaces oficiales para trámites en México.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Trámites MX | Guía ciudadana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">MX</span><span>Trámites<span class="brand-accent">MX</span></span></a>
+    <nav>
+      <a href="#tramites">Trámites</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#fuentes">Fuentes</a>
+    </nav>
+    <button class="location-btn" id="locationBtn">📍 Usar mi ubicación</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">GUÍA CIUDADANA · MÉXICO</span>
+        <h1>Encuentra tu trámite.<br><em>Sin perderte.</em></h1>
+        <p>Consulta qué necesitas, cuánto cuesta, dónde realizarlo y accede a la fuente oficial.</p>
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Busca un trámite, documento o dependencia…" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </div>
+        <div class="hero-actions">
+          <a class="primary" href="#tramites">Explorar trámites <span>→</span></a>
+          <button class="secondary" id="nearMeBtn">Encontrar oficinas cercanas</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-glow"></div>
+        <div class="mini-window">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="mini-line long"></div>
+          <div class="mini-line"></div>
+          <div class="mini-check">✓</div>
+          <strong>Checklist listo</strong>
+          <small>Requisitos organizados</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="countTramites">12</strong><span>trámites incluidos</span></div>
+      <div><strong>100%</strong><span>fuentes oficiales enlazadas</span></div>
+      <div><strong>📍</strong><span>ubicación mediante tu navegador</span></div>
+    </section>
+
+    <section class="section" id="tramites">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">DIRECTORIO</span>
+          <h2>¿Qué necesitas hacer?</h2>
+        </div>
+        <select id="categoryFilter">
+          <option value="all">Todas las categorías</option>
+          <option value="identidad">Identidad</option>
+          <option value="fiscal">Fiscal</option>
+          <option value="documentos">Documentos</option>
+          <option value="militar">Servicio Militar</option>
+          <option value="viajes">Viajes</option>
+          <option value="educacion">Educación</option>
+        </select>
+      </div>
+      <div class="category-row" id="categoryRow"></div>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="emptyState" hidden>No encontramos ese trámite. Prueba con otra palabra.</div>
+    </section>
+
+    <section class="feature" id="como-funciona">
+      <div>
+        <span class="eyebrow">ASÍ FUNCIONA</span>
+        <h2>Todo lo importante, en una sola ficha.</h2>
+      </div>
+      <div class="steps">
+        <div><b>01</b><h3>Busca</h3><p>Encuentra el trámite por nombre, documento o categoría.</p></div>
+        <div><b>02</b><h3>Revisa</h3><p>Consulta requisitos, costo, cita, dependencia y notas.</p></div>
+        <div><b>03</b><h3>Ubica</h3><p>Usa tu ubicación para abrir una búsqueda de oficinas cercanas en mapas.</p></div>
+      </div>
+    </section>
+
+    <section class="notice">
+      <div class="notice-icon">!</div>
+      <div><strong>Importante</strong><p>Los requisitos, costos, horarios y citas pueden cambiar. Esta página es una guía y no sustituye la información de la autoridad. Antes de acudir, revisa siempre el enlace oficial de cada trámite.</p></div>
+    </section>
+
+    <section class="sources" id="fuentes">
+      <span class="eyebrow">FUENTES</span>
+      <h2>Consulta directamente a las autoridades</h2>
+      <div class="source-grid">
+        <a href="https://www.gob.mx/" target="_blank" rel="noopener">Gob.mx <span>↗</span></a>
+        <a href="https://www.gob.mx/defensa/acciones-y-programas/servicio-militar-nacional" target="_blank" rel="noopener">SEDENA · SMN <span>↗</span></a>
+        <a href="https://www.sat.gob.mx/" target="_blank" rel="noopener">SAT <span>↗</span></a>
+        <a href="https://www.ine.mx/" target="_blank" rel="noopener">INE <span>↗</span></a>
+        <a href="https://www.gob.mx/pasaporte/" target="_blank" rel="noopener">SRE · Pasaporte <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand"><span class="brand-mark">MX</span><span>Trámites<span class="brand-accent">MX</span></span></div>
+    <p>Guía informativa independiente · México</p>
+    <p>© 2026 Trámites MX</p>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-box">
+      <button class="close" data-close aria-label="Cerrar">×</button>
+      <div id="modalContent"></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
